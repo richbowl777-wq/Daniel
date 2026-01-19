@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Risiko Diabetes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8">
+    <div class="container mx-auto max-w-2xl">
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-6">
+                <h1 class="text-3xl font-bold text-white">Prediksi Risiko Diabetes</h1>
+                <p class="text-indigo-100 mt-2">Masukkan data kesehatan Anda untuk penilaian risiko</p>
+            </div>
+
+            <!-- Form -->
+            <div class="p-8">
+                <form id="healthForm" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Usia -->
+                        <div>
+                            <label for="age" class="block text-gray-700 font-semibold mb-2">Usia (tahun)</label>
+                            <input type="number" id="age" name="age" step="1" min="0" required
+                                   placeholder="Contoh: 30"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- BMI -->
+                        <div>
+                            <label for="bmi" class="block text-gray-700 font-semibold mb-2">IMT (kg/m²)</label>
+                            <input type="number" id="bmi" name="bmi" step="0.1" min="0" required
+                                   placeholder="Contoh: 25.5"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Aktivitas Fisik -->
+                        <div>
+                            <label for="physical_activity_minutes_per_week" class="block text-gray-700 font-semibold mb-2">Aktivitas Fisik (menit/minggu)</label>
+                            <input type="number" id="physical_activity_minutes_per_week" name="physical_activity_minutes_per_week" step="1" min="0" required
+                                   placeholder="Contoh: 150"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Skor Diet -->
+                        <div>
+                            <label for="diet_score" class="block text-gray-700 font-semibold mb-2">Skor Diet (0-100)</label>
+                            <input type="number" id="diet_score" name="diet_score" step="1" min="0" max="100" required
+                                   placeholder="Contoh: 75"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Tekanan Darah Sistolik -->
+                        <div>
+                            <label for="systolic_bp" class="block text-gray-700 font-semibold mb-2">Tekanan Darah Sistolik (mmHg)</label>
+                            <input type="number" id="systolic_bp" name="systolic_bp" step="1" min="0" required
+                                   placeholder="Contoh: 120"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Tekanan Darah Diastolik -->
+                        <div>
+                            <label for="diastolic_bp" class="block text-gray-700 font-semibold mb-2">Tekanan Darah Diastolik (mmHg)</label>
+                            <input type="number" id="diastolic_bp" name="diastolic_bp" step="1" min="0" required
+                                   placeholder="Contoh: 80"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Kolesterol Total -->
+                        <div>
+                            <label for="cholesterol_total" class="block text-gray-700 font-semibold mb-2">Kolesterol Total (mg/dL)</label>
+                            <input type="number" id="cholesterol_total" name="cholesterol_total" step="1" min="0" required
+                                   placeholder="Contoh: 200"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Waist to Hip Ratio -->
+                        <div>
+                            <label for="waist_to_hip_ratio" class="block text-gray-700 font-semibold mb-2">Rasio Pinggang ke Pinggul</label>
+                            <input type="number" id="waist_to_hip_ratio" name="waist_to_hip_ratio" step="0.01" min="0" required
+                                   placeholder="Contoh: 0.85"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Sleep Hours -->
+                        <div>
+                            <label for="sleep_hours_per_day" class="block text-gray-700 font-semibold mb-2">Durasi Tidur (jam/hari)</label>
+                            <input type="number" id="sleep_hours_per_day" name="sleep_hours_per_day" step="0.5" min="0" max="24" required
+                                   placeholder="Contoh: 7.5"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Screen Time -->
+                        <div>
+                            <label for="screen_time_hours_per_day" class="block text-gray-700 font-semibold mb-2">Waktu Layar (jam/hari)</label>
+                            <input type="number" id="screen_time_hours_per_day" name="screen_time_hours_per_day" step="0.5" min="0" max="24" required
+                                   placeholder="Contoh: 8"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Alkohol -->
+                        <div>
+                            <label for="alcohol_consumption_per_week" class="block text-gray-700 font-semibold mb-2">Konsumsi Alkohol (unit/minggu)</label>
+                            <input type="number" id="alcohol_consumption_per_week" name="alcohol_consumption_per_week" step="0.5" min="0" required
+                                   placeholder="Contoh: 5"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Heart Rate -->
+                        <div>
+                            <label for="heart_rate" class="block text-gray-700 font-semibold mb-2">Detak Jantung (bpm)</label>
+                            <input type="number" id="heart_rate" name="heart_rate" step="1" min="0" required
+                                   placeholder="Contoh: 72"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- HDL Cholesterol -->
+                        <div>
+                            <label for="hdl_cholesterol" class="block text-gray-700 font-semibold mb-2">Kolesterol HDL (mg/dL)</label>
+                            <input type="number" id="hdl_cholesterol" name="hdl_cholesterol" step="1" min="0" required
+                                   placeholder="Contoh: 50"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- LDL Cholesterol -->
+                        <div>
+                            <label for="ldl_cholesterol" class="block text-gray-700 font-semibold mb-2">Kolesterol LDL (mg/dL)</label>
+                            <input type="number" id="ldl_cholesterol" name="ldl_cholesterol" step="1" min="0" required
+                                   placeholder="Contoh: 130"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Triglycerides -->
+                        <div>
+                            <label for="triglycerides" class="block text-gray-700 font-semibold mb-2">Trigliserida (mg/dL)</label>
+                            <input type="number" id="triglycerides" name="triglycerides" step="1" min="0" required
+                                   placeholder="Contoh: 150"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all duration-200 shadow-lg">
+                        Prediksi Risiko Diabetes
+                    </button>
+                </form>
+
+                <!-- Result Display -->
+                <div id="result" class="mt-8 hidden">
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg p-6">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Hasil Prediksi</h3>
+                        <p class="text-gray-700 mb-3">Skor Risiko Diabetes:</p>
+                        <p id="riskScore" class="text-4xl font-bold text-indigo-600"></p>
+                        <p class="text-sm text-gray-600 mt-3">Rentang skor: 0 (Risiko Rendah) hingga 1 (Risiko Tinggi)</p>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div id="error" class="mt-8 hidden">
+                    <div class="bg-red-50 border-2 border-red-200 rounded-lg p-6">
+                        <h3 class="text-xl font-bold text-red-800 mb-2">Kesalahan</h3>
+                        <p id="errorMessage" class="text-red-700"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk normalisasi nilai ke range 0-1
+        function normalizeValue(value, min, max) {
+            return (value - min) / (max - min);
+        }
+
+        document.getElementById('healthForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            // Collect form data dengan normalisasi
+            const formData = {
+                age: normalizeValue(parseFloat(document.getElementById('age').value), 0, 100),
+                alcohol_consumption_per_week: normalizeValue(parseFloat(document.getElementById('alcohol_consumption_per_week').value), 0, 14),
+                physical_activity_minutes_per_week: normalizeValue(parseFloat(document.getElementById('physical_activity_minutes_per_week').value), 0, 500),
+                diet_score: normalizeValue(parseFloat(document.getElementById('diet_score').value), 0, 100),
+                sleep_hours_per_day: normalizeValue(parseFloat(document.getElementById('sleep_hours_per_day').value), 0, 24),
+                screen_time_hours_per_day: normalizeValue(parseFloat(document.getElementById('screen_time_hours_per_day').value), 0, 24),
+                bmi: normalizeValue(parseFloat(document.getElementById('bmi').value), 10, 50),
+                waist_to_hip_ratio: normalizeValue(parseFloat(document.getElementById('waist_to_hip_ratio').value), 0.5, 1.5),
+                systolic_bp: normalizeValue(parseFloat(document.getElementById('systolic_bp').value), 80, 200),
+                diastolic_bp: normalizeValue(parseFloat(document.getElementById('diastolic_bp').value), 40, 120),
+                heart_rate: normalizeValue(parseFloat(document.getElementById('heart_rate').value), 40, 150),
+                cholesterol_total: normalizeValue(parseFloat(document.getElementById('cholesterol_total').value), 100, 300),
+                hdl_cholesterol: normalizeValue(parseFloat(document.getElementById('hdl_cholesterol').value), 20, 100),
+                ldl_cholesterol: normalizeValue(parseFloat(document.getElementById('ldl_cholesterol').value), 0, 200),
+                triglycerides: normalizeValue(parseFloat(document.getElementById('triglycerides').value), 0, 300),
+            };
+
+            // Hide previous results/errors
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('error').classList.add('hidden');
+
+            try {
+                // Make the POST request to the localhost server
+                const response = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                // Check if the response is ok
+                if (response.ok) {
+                    const result = await response.json();
+                    // Display the diabetes risk score
+                    const riskScore = result.diabetes_risk_score.toFixed(4);
+                    document.getElementById('riskScore').innerText = riskScore;
+                    document.getElementById('result').classList.remove('hidden');
+                } else {
+                    // Handle non-200 responses
+                    document.getElementById('errorMessage').innerText = `Kesalahan Server: ${response.statusText}`;
+                    document.getElementById('error').classList.remove('hidden');
+                }
+            } catch (error) {
+                // Handle network errors
+                document.getElementById('errorMessage').innerText = `Tidak dapat terhubung ke server. Pastikan API berjalan di http://localhost:8000`;
+                document.getElementById('error').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
